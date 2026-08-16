@@ -11,44 +11,53 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
-<body>  
-    <div class="clock" id="clock"></div>
-
-
+<body>
     <div class="page">
-        <!-- <img src="images/original.jpg"> -->
-        
-        <h1>Ilua Kulikov, independent designer and PM at <a href="https://dev.go.yandex/">Yandex City Services</a></h1>
-        <p>planet Earth, Moscow → Worldwide</p>
-            
-        <p>projects:</p>
-        <ul>
-            <li>launched a product at Sber</li>
-            <li>launched a product at Bang Bang and Ultimate Education</li>
-            <li>designer and tutor at IThub College, Design Department</li>
-        </ul>
-        
-        <p><a href="https://t.me/iluakulikov">send a message to me</a></p>
+        <header class="intro">
+            <p>Ilua Kulikov, independent designer, researcher and PM. ex. Yandex City Services, Sber Education, Bang Bang Education</p>
+        </header>
 
-        <p class="footnote">today and tomorrow make our world a better place</p>
+        <section class="contacts">
+            <p>contacts</p>
+            <p><a href="https://t.me/iluakulikov">telegram</a></p>
+            <p><a href="mailto:iluakulikov@internet.ru">iluakulikov@internet.ru</a></p>
+            <p><button type="button" class="copy-email" data-email="iluakulikov@internet.ru">copy email</button></p>
+        </section>
+
+        <p class="location">planet Earth, Moscow → Worldwide</p>
+
+        <div class="spacer" aria-hidden="true"></div>
+
+        <section class="index-section">
+            <div class="alphabet" aria-hidden="true">
+                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span><span>i</span><span>j</span><span>k</span><span>l</span><span>m</span><span>n</span><span>o</span><span>p</span><span>q</span><span>r</span><span>s</span><span>t</span><span>u</span><span>v</span><span>w</span><span>x</span><span>y</span><span>z</span>
+            </div>
+            <p class="index-row">
+                <span class="index-label">index:</span>
+                <a href="#">books</a>
+                <a href="#">cafés</a>
+                <a href="#">cinematography</a>
+            </p>
+        </section>
+
+        <footer class="hashtags">
+            <p>#today_and_tomorrow_make_our_world_a_better_place #collect_memories</p>
+        </footer>
     </div>
 
-
     <script>
-    function updateClock() {
-    const now = new Date();
-    const time = now.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
+    document.querySelector('.copy-email').addEventListener('click', async (event) => {
+        const email = event.currentTarget.dataset.email;
+        try {
+            await navigator.clipboard.writeText(email);
+            event.currentTarget.textContent = 'copied';
+            setTimeout(() => {
+                event.currentTarget.textContent = 'copy email';
+            }, 2000);
+        } catch {
+            window.prompt('Copy email:', email);
+        }
     });
-    document.getElementById('clock').textContent = time;
-    }
-
-    setInterval(updateClock, 1000);
-    updateClock();
     </script>
-
-
 </body>
 </html>

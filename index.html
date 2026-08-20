@@ -3,61 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ilua's world</title>
+    <title>Ilia Kulikov — Portfolio</title>
     
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Подключение шрифтов Inter и IBM Plex Mono с Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@500&display=swap" rel="stylesheet">
+    
+    <!-- Подключение файла стилей -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="page">
-        <header class="intro">
-            <p>Ilua Kulikov, independent designer, researcher and PM. ex. Yandex City Services, Sber Education, Bang Bang Education</p>
-        </header>
+<body class="page-wrapper">
 
-        <section class="contacts">
-            <p>contacts</p>
-            <p><a href="https://t.me/iluakulikov">telegram</a></p>
-            <p><a href="mailto:iluakulikov@internet.ru">iluakulikov@internet.ru</a></p>
-            <p><button type="button" class="copy-email" data-email="iluakulikov@internet.ru">copy email</button></p>
-        </section>
+        <main class="content-side">
 
-        <p class="location">planet Earth, Moscow → Worldwide</p>
+            <header class="hero-section">
+                <h1>Ilua Kulikov</h1>
+                <p class="subtitle">Independent designer, researcher, manager and educator. Ex. Yandex City Services, Sber Education, Bang Bang Education</p>
+            </header>
 
-        <div class="spacer" aria-hidden="true"></div>
+            <section class="info-row">
+                <span class="label">Index</span>
 
-        <section class="index-section">
-            <div class="alphabet" aria-hidden="true">
-                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span><span>i</span><span>j</span><span>k</span><span>l</span><span>m</span><span>n</span><span>o</span><span>p</span><span>q</span><span>r</span><span>s</span><span>t</span><span>u</span><span>v</span><span>w</span><span>x</span><span>y</span><span>z</span>
-            </div>
-            <p class="index-row">
-                <span class="index-label">index:</span>
-                <a href="#">books</a>
-                <a href="#">cafés</a>
-                <a href="#">cinematography</a>
-            </p>
-        </section>
+                <div>
+                    <ul class="index-sublist"></ul>
+                        <li class="index-item disabled">A</li>
+                        <li class="index-item">B <span><a href="#">Book Stores</a></span></li>
+                        <li class="index-item">C <span><a href="#">Cinematography</a> <a href="#">Cafes</a></span></li>
+                        <li class="index-item">D <span><a href="#">Design</a></span></li>
+                        <li class="index-item disabled">E</li>
+                        <li class="index-item disabled">F</li>
+                        <li class="index-item disabled">G</li>
+                        <li class="index-item disabled">H</li>
+                        <li class="index-item disabled">I</li>
+                        <li class="index-item disabled">J</li>
+                        <li class="index-item disabled">K</li>
+                        <li class="index-item disabled">L</li>
+                        <li class="index-item">M <span><a href="#">Maps</a></span></li>
+                        <li class="index-item disabled">N</li>
+                        <li class="index-item disabled">O</li>
+                        <li class="index-item">P <span><a href="#">Photos</a></span></li>
+                        <li class="index-item disabled">Q</li>
+                        <li class="index-item disabled">R</li>
+                        <li class="index-item disabled">S</li>
+                        <li class="index-item disabled">T</li>
+                        <li class="index-item disabled">U</li>
+                        <li class="index-item disabled">V</li>
+                        <li class="index-item disabled">W</li>
+                        <li class="index-item disabled">X</li>
+                        <li class="index-item disabled">Y</li>
+                        <li class="index-item disabled">Z</li>
+                    </ul>
+                </div>
+            </section>
 
-        <footer class="hashtags">
-            <p>#today_and_tomorrow_make_our_world_a_better_place #collect_memories</p>
-        </footer>
-    </div>
+            <section class="info-row">
+                <span class="label">Location</span>
+                <div class="value">Planet Earth</div>
+            </section>
 
+            <section class="info-row">
+                <span class="label">Contacts</span>
+
+                <div class="contacts-group">
+                    <div class="contact-card">
+                        <a href="#">iluakulikov (tg) →</a>
+                        <button class="copy-btn" onclick="navigator.clipboard.writeText('iluakulikov')">Copy</button>
+                    </div>
+                    <div class="contact-card">
+                        <a href="mailto:iluakulikov@internet.ru">iluakulikov@internet.ru →</a>
+                        <button class="copy-btn" onclick="navigator.clipboard.writeText('iluakulikov@internet.ru')">Copy</button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer-section">
+                <p>#today_and_tomorrow_make_our_world_a_better_place</p>
+                <p>© 2000...present w/ love</p>
+            </footer>
+
+        </main>
+
+        <aside class="image-side">
+            <img src="images/photo.jpg" alt="author's photo">
+        </aside>
+
+    <!--
     <script>
-    document.querySelector('.copy-email').addEventListener('click', async (event) => {
-        const email = event.currentTarget.dataset.email;
-        try {
-            await navigator.clipboard.writeText(email);
-            event.currentTarget.textContent = 'copied';
-            setTimeout(() => {
-                event.currentTarget.textContent = 'copy email';
-            }, 2000);
-        } catch {
-            window.prompt('Copy email:', email);
-        }
-    });
+        document.querySelector('.copy-email').addEventListener('click', async (event) => {
+            const email = event.currentTarget.dataset.email;
+            try {
+                await navigator.clipboard.writeText(email);
+                event.currentTarget.textContent = 'copied';
+                setTimeout(() => {
+                    event.currentTarget.textContent = 'copy email';
+                }, 2000);
+            } catch {
+                window.prompt('Copy email:', email);
+            }
+        });
     </script>
+    -->
+    
 </body>
 </html>

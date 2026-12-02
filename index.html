@@ -83,6 +83,7 @@
       gap: 30px;
     }
     .contacts { display: flex; flex-direction: column; gap: 5px; }
+    #clock { font-variant-numeric: tabular-nums lining-nums; }
 
     /* Ink reveal: text bleeds in from top to bottom, block by block */
     .reveal {
@@ -163,23 +164,24 @@
     <section>
       <h2 class="reveal" style="--i:11">Lectures</h2>
       <p>
-        <span class="line reveal" style="--i:12">Fundamentals of&nbsp;Article Design Course&nbsp;— Yandex,&nbsp;2026</span>
-        <span class="line reveal" style="--i:13">Video Production w/&nbsp;AI-tools&nbsp;— Yandex,&nbsp;2025</span>
-        <span class="line reveal" style="--i:14">UX/UI Design Fundamentals Course&nbsp;— IThub college,&nbsp;2020–2022</span>
+        <span class="line reveal" style="--i:12">Designing My First App for&nbsp;Schoolchildren&nbsp;— Yunost’ College,&nbsp;2026</span>
+        <span class="line reveal" style="--i:13">Fundamentals of&nbsp;Article Design Course&nbsp;— Yandex,&nbsp;2026</span>
+        <span class="line reveal" style="--i:14">Video Production w/&nbsp;AI-tools&nbsp;— Yandex,&nbsp;2025</span>
+        <span class="line reveal" style="--i:15">UX/UI Design Fundamentals Course&nbsp;— IThub college,&nbsp;2020–2022</span>
       </p>
     </section>
   </main>
 
   <div class="bottom">
     <div class="contacts">
-      <p class="reveal" style="--i:15">Send an&nbsp;e-mail: <a href="mailto:iluakulikov@internet.ru">iluakulikov@internet.ru</a></p>
-      <p class="reveal" style="--i:16">Telegram: <a href="https://t.me/iluakulikov">@iluakulikov</a></p>
-      <p class="reveal" style="--i:17">Download CV: <a href="cv-en.pdf" download>English</a>, <a href="cv-ru.pdf" download>Russian</a></p>
+      <p class="reveal" style="--i:16">Send an&nbsp;e-mail: <a href="mailto:iluakulikov@internet.ru">iluakulikov@internet.ru</a></p>
+      <p class="reveal" style="--i:17">Telegram: <a href="https://t.me/iluakulikov">@iluakulikov</a></p>
+      <p class="reveal" style="--i:18">Download CV: <a href="cv-en.pdf" download>English</a>, <a href="cv-ru.pdf" download>Russian</a></p>
     </div>
 
     <footer>
-      <p class="reveal" style="--i:18">#today_and_ tomorrow_make_our_world_a_better_place</p>
-      <p class="reveal" style="--i:19">©&nbsp;2000&nbsp;— right now</p>
+      <p class="reveal" style="--i:19">#today_and_ tomorrow_make_our_world_a_better_place</p>
+      <p class="reveal" style="--i:20">©&nbsp;2000&nbsp;— <span id="clock">right now</span></p>
     </footer>
   </div>
 
@@ -192,6 +194,21 @@
         el.classList.remove('reveal');
       }, { once: true });
     });
+
+    // Live "year, day month hh:mm:ss" counter in the footer (visitor's local time)
+    (function () {
+      var el = document.getElementById('clock');
+      if (!el) return;
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function tick() {
+        var d = new Date();
+        el.textContent = d.getFullYear() + ',\u00a0' + d.getDate() + '\u00a0' + months[d.getMonth()] +
+          '\u00a0' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        setTimeout(tick, 1000 - (Date.now() % 1000)); // stay in step with the real second
+      }
+      tick();
+    })();
   </script>
 
 </body>
